@@ -10,7 +10,7 @@ export default function TypeWriterText(props) {
   useEffect(() => {
     const typewriter = new TypeWriter(ref.current, {
       loop: false,
-      delay: "natural",
+      delay: props.size === "large"? 120: "natural",
     });
     const observer = new IntersectionObserver(
       (entries) => {

@@ -1,23 +1,36 @@
 import TypeWriterText from "./TypeWriterText";
 import Petal from "./Petal";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import Closing from "./Closing";
 function App() {
+   useEffect(() => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}, []);
+
   const petalColors = [
     "rgba(167,139,250,0.5)",
     "rgba(139,168,250,0.5)",
     "rgba(196,167,250,0.5)",
   ];
-  const [petals] = useState(() => {
-    const petalCount = Math.floor(Math.random() * 10 + 5);
-    return Array.from({ length: petalCount }, (_, i) => ({
-      id: i,
-      location: Math.random() * 100,
-      delay: Math.random() * 5,
-      duration: Math.random() * 5 + 5,
-      color: petalColors[Math.floor(Math.random() * petalColors.length)],
-      rotation: Math.random() * 360,
-    }));
-  });
+  const [petals, setPetals] = useState([]);
+
+  useEffect(() => {
+    const spawn = () => {
+      setPetals((prev) => [
+        ...prev.slice(-15),
+        {
+          id: Date.now(),
+          location: Math.random() * 100,
+          duration: Math.random() * 5 + 5,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)],
+          rotation: Math.random() * 360,
+        },
+      ]);
+    };
+    spawn(); // one immediately
+    const interval = setInterval(spawn, 1500);
+    return () => clearInterval(interval);
+  }, []);
   return (
     <div className="font-lora bg-[#f0eeff] min-h-screen">
       {petals.map((petal) => (
@@ -30,6 +43,14 @@ function App() {
           rotation={petal.rotation}
         />
       ))}
+      <div
+        className="fixed top-0 right-0 w-72 h-72 rounded-full pointer-events-none z-1"
+        style={{ background: "rgba(167,139,250,0.20)", filter: "blur(70px)" }}
+      />
+      <div
+        className="fixed bottom-0 left-0 w-56 h-56 rounded-full pointer-events-none z-1"
+        style={{ background: "rgba(139,168,250,0.20)", filter: "blur(60px)" }}
+      />
       <TypeWriterText text="Hey..." />
       <TypeWriterText text="I didn't know how to say this..." />
       <TypeWriterText text="So I made this..." />
@@ -39,8 +60,7 @@ function App() {
       <TypeWriterText text="I think I assumed your feelings without asking..." />
       <TypeWriterText text="I am really sorry." size="large" />
       <TypeWriterText text="You deserved more care from me." />
-      <TypeWriterText text="More Consistency." />
-      <TypeWriterText text="More Effort." />
+      <TypeWriterText text="More Consistency. More Effort." />
       <TypeWriterText
         text="You matter to me more than I’ve been able to show properly."
         size="large"
@@ -49,18 +69,7 @@ function App() {
       <TypeWriterText text="I don’t expect this page to fix everything." />
       <TypeWriterText text="I just wanted you to know that I mean every word." />
       <TypeWriterText text="And that I’m willing to do better." size="large" />
-      <div className="flex justify-center min-h-screen items-center px-10 flex-col gap-6 text-center">
-        <div className="text-5xl animate-icon-pulse">🤍</div>
-        <p className="text-2xl italic text-[#4c3d8a] font-lora max-w-xs leading-relaxed">
-          "Take all the time you need. I'll be here."
-        </p>
-        <p
-          className="text-sm tracking-widest uppercase text-[#a78bfa]"
-          style={{ fontFamily: "sans-serif", letterSpacing: "3px" }}
-        >
-          — always, Samyak
-        </p>
-      </div>
+      <Closing />
     </div>
   );
 }
