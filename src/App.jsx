@@ -3,9 +3,9 @@ import Petal from "./Petal";
 import { useState, useEffect } from "react";
 import Closing from "./Closing";
 function App() {
-   useEffect(() => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}, []);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   const petalColors = [
     "rgba(167,139,250,0.5)",
@@ -45,30 +45,44 @@ function App() {
       ))}
       <div
         className="fixed top-0 right-0 w-72 h-72 rounded-full pointer-events-none z-1"
-        style={{ background: "rgba(167,139,250,0.20)", filter: "blur(70px)" }}
+        style={{ background: "rgba(167,139,250,0.08)", filter: "blur(70px)" }}
       />
       <div
         className="fixed bottom-0 left-0 w-56 h-56 rounded-full pointer-events-none z-1"
-        style={{ background: "rgba(139,168,250,0.20)", filter: "blur(60px)" }}
+        style={{ background: "rgba(139,168,250,0.07)", filter: "blur(60px)" }}
       />
       <TypeWriterText text="Hey..." />
-      <TypeWriterText text="I didn't know how to say this..." />
-      <TypeWriterText text="So I made this..." />
-      <TypeWriterText text="I know I’ve disappointed you..." />
-      <TypeWriterText text="And I know it probably happened more than once..." />
+      <TypeWriterText text="I didn't know how to say this. So I made this..." />
+      <TypeWriterText
+        text="I know I’ve disappointed you. And I know it probably happened more than once..."
+        speed={80}
+      />
       <TypeWriterText text="Even when I never meant to hurt you..." />
-      <TypeWriterText text="I think I assumed your feelings without asking..." />
-      <TypeWriterText text="I am really sorry." size="large" />
-      <TypeWriterText text="You deserved more care from me." />
-      <TypeWriterText text="More Consistency. More Effort." />
+      <TypeWriterText
+        text="I think I assumed your feelings without asking..."
+        speed={120}
+      />
+      <TypeWriterText text="I am really sorry." size="large" speed={160} />
+      <TypeWriterText
+        text="You deserved more care from me. More Consistency. More Effort."
+        speed={80}
+      />
       <TypeWriterText
         text="You matter to me more than I’ve been able to show properly."
         size="large"
+        speed={140}
       />
       <TypeWriterText text="And losing your trust scares me more than I can explain." />
-      <TypeWriterText text="I don’t expect this page to fix everything." />
+      <TypeWriterText
+        text="I don’t expect this page to fix everything."
+        speed={80}
+      />
       <TypeWriterText text="I just wanted you to know that I mean every word." />
-      <TypeWriterText text="And that I’m willing to do better." size="large" />
+      <TypeWriterText
+        text="And that I’m willing to do better."
+        size="large"
+        speed={150}
+      />
       <Closing />
     </div>
   );

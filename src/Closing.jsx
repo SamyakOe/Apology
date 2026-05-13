@@ -27,7 +27,7 @@ export default function Closing() {
           transform: closingVisible ? "translateY(0)" : "translateY(24px)",
         }}
       >
-        <div className="text-5xl animate-icon-pulse">🤍</div>
+        <div className="text-5xl animate-icon-pulse mb-6">🤍</div>
         <p className="text-2xl italic text-[#4c3d8a] font-lora max-w-xs leading-relaxed">
           "Take all the time you need. I'll be here."
         </p>
