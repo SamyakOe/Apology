@@ -2,17 +2,29 @@ import { useRef, useEffect } from "react";
 import TypeWriter from "typewriter-effect/dist/core";
 
 export default function TypeWriterText(props) {
+  const sizeClass =
+    props.size === "large"
+      ? "text-3xl text-[#4c3d8a]"
+      : "text-xl text-[#6b5fa5]";
   const ref = useRef(null);
   useEffect(() => {
-      const typewriter = new TypeWriter(ref.current, {
-        loop: false,
-        delay: 'natural',
-      });
+    const typewriter = new TypeWriter(ref.current, {
+      loop: false,
+      delay: "natural",
+    });
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            typewriter.typeString(props.text).start();
+            typewriter
+              .typeString(props.text)
+              .callFunction(() => {
+                const cursor = ref.current?.querySelector(
+                  ".Typewriter__cursor",
+                );
+                if (cursor) cursor.style.display = "none";
+              })
+              .start();
             observer.unobserve(entry.target);
           }
         });
@@ -27,10 +39,10 @@ export default function TypeWriterText(props) {
     };
   }, [props.text]);
   return (
-    <div className="flex justify-center min-h-screen items-center px-10 flex-col gap-4">
+    <div className="flex justify-center min-h-screen items-center px-10">
       <span
         ref={ref}
-        className=" max-w-fit text-center overflow-hidden text-xl italic text-[#6b5fa5] font-normal"
+        className={`${sizeClass} max-w-fit text-center overflow-hidden  italic  font-normal`}
         style={{ "--chars": props.text.length }}
       >
         {props.text}
